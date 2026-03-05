@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking Lapangan Futsal</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  text-align:center;
+  color:white;
+
+  /* Background hijau lapangan + garis */
+  background-color:#27ae60;
+  background-image:
+    repeating-linear-gradient(
+      0deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2) 2px, transparent 2px, transparent 20px
+    ),
+    repeating-linear-gradient(
+      90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2) 2px, transparent 2px, transparent 20px
+    ),
+    radial-gradient(circle, rgba(255,255,255,0.3) 15%, transparent 15%);
+  background-size: 40px 40px, 40px 40px, 80px 80px; /* garis & bola kecil */
+}
+
+.container{
+  max-width:500px;
+  margin:auto;
+  padding:40px;
+}
+
+.card{
+  background:white;
+  color:black;
+  padding:25px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  background:#3498db;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+button:hover{
+  background:#2980b9;
+}
+
+select,input{
+  width:90%;
+  padding:10px;
+  margin:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.hidden{
+  display:none;
+}
+
+.receipt{
+  text-align:left;
+  font-family:monospace;
+  line-height:1.6;
+}
+
+@media print{
+  body *{visibility:hidden;}
+  #receipt, #receipt *{visibility:visible;}
+  #receipt{position:absolute;left:0;top:0;width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>⚽ Booking Lapangan Futsal</h1>
+<p>Pesan lapangan favoritmu!</p>
+
+<div class="card" id="menu">
+
+<h3>Pilih Tanggal</h3>
+<input type="date" id="tanggal">
+
+<h3>Pilih Jam Mulai</h3>
+<select id="jam">
+<option value="100000">08:00</option>
+<option value="120000">10:00</option>
+<option value="140000">12:00</option>
+<option value="160000">14:00</option>
+<option value="180000">16:00</option>
+<option value="200000">18:00</option>
+<option value="220000">20:00</option>
+</select>
+
+<h3>Pilih Durasi (jam)</h3>
+<select id="durasi">
+<option value="1">1 Jam</option>
+<option value="2">2 Jam</option>
+<option value="3">3 Jam</option>
+</select>
+
+<select id="metode">
+<option>Cash</option>
+<option>QRIS</option>
+</select>
+
+<br>
+<button onclick="pesan()">Booking Sekarang</button>
+</div>
+
+<div class="card hidden" id="receipt">
+<h3>STRUK BOOKING</h3>
+<div class="receipt" id="isiStruk"></div>
+<br>
+<button onclick="printStruk()">Cetak Struk</button>
+<br>
+<button onclick="location.reload()">Booking Lagi</button>
+</div>
+</div>
+
+<script>
+function pesan(){
+  var tanggal=document.getElementById("tanggal").value
+  var jam=document.getElementById("jam")
+  var jamMulai=jam.options[jam.selectedIndex].text
+  var hargaPerJam=parseInt(jam.value)
+  var durasi=document.getElementById("durasi").value
+  var metode=document.getElementById("metode").value
+
+  var total=hargaPerJam*durasi
+  var kode="BOOK"+Math.floor(Math.random()*100000)
+  var waktu=new Date().toLocaleString()
+
+  var struk=`
+==========================
+BOOKING LAPANGAN FUTSAL
+==========================
+
+Tanggal : ${tanggal}
+Jam Mulai : ${jamMulai}
+Durasi : ${durasi} Jam
+Metode : ${metode}
+
+--------------------------
+TOTAL : Rp ${total}
+--------------------------
+
+Kode Booking : ${kode}
+Waktu Booking : ${waktu}
+Status : CONFIRMED
+==========================
+Terima Kasih ⚽
+  `
+
+  document.getElementById("menu").style.display="none"
+  document.getElementById("receipt").classList.remove("hidden")
+  document.getElementById("isiStruk").innerText=struk
+}
+
+function printStruk(){
+  window.print()
+}
+</script>
+
+</body>
+</html>

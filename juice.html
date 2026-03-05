@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fresh Juice</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1497534446932-c925b458314e");
+
+background-size:cover;
+background-position:center;
+
+color:white;
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:40px;
+}
+
+.card{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+background:#ff7f50;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:12px;
+}
+
+button:hover{
+background:#e85c2a;
+}
+
+select,input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.hidden{
+display:none;
+}
+
+.receipt{
+text-align:left;
+font-family:monospace;
+line-height:1.6;
+}
+
+.total{
+font-weight:bold;
+color:#27ae60;
+}
+
+@media print{
+
+body *{
+visibility:hidden;
+}
+
+#receipt, #receipt *{
+visibility:visible;
+}
+
+#receipt{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍹 Fresh Juice</h1>
+<p>Minuman segar setiap hari</p>
+
+<div class="card" id="menu">
+
+<h3>Pilih Jus</h3>
+
+<select id="jus">
+<option value="12000">Jus Mangga - 12000</option>
+<option value="14000">Jus Strawberry - 14000</option>
+<option value="15000">Jus Alpukat - 15000</option>
+<option value="10000">Jus Jeruk - 10000</option>
+<option value="13000">Jus Melon - 13000</option>
+</select>
+
+<br>
+
+<h3>Pilih Ukuran</h3>
+
+<select id="size">
+<option value="0">Small</option>
+<option value="2000">Medium (+2000)</option>
+<option value="4000">Large (+4000)</option>
+</select>
+
+<br>
+
+<input type="number" id="jumlah" value="1" min="1">
+
+<br>
+
+<select id="metode">
+<option>DANA</option>
+<option>Cash</option>
+</select>
+
+<br>
+
+<button onclick="bayar()">Bayar</button>
+
+</div>
+
+
+<div class="card hidden" id="receipt">
+
+<h3>STRUK PEMBAYARAN</h3>
+
+<div class="receipt" id="isiStruk"></div>
+
+<br>
+
+<button onclick="printStruk()">Cetak Struk</button>
+<br>
+<button onclick="location.reload()">Pesan Lagi</button>
+
+</div>
+
+</div>
+
+<script>
+
+function bayar(){
+
+var jus=document.getElementById("jus")
+var namaJus=jus.options[jus.selectedIndex].text
+var harga=jus.value
+
+var size=document.getElementById("size")
+var ukuran=size.options[size.selectedIndex].text
+var hargaSize=size.value
+
+var jumlah=document.getElementById("jumlah").value
+var metode=document.getElementById("metode").value
+
+var total=(parseInt(harga)+parseInt(hargaSize))*jumlah
+
+var kode="INV"+Math.floor(Math.random()*100000)
+
+var waktu=new Date().toLocaleString()
+
+var struk=`
+
+=====================
+FRESH JUICE
+=====================
+
+Menu : ${namaJus}
+
+Ukuran : ${ukuran}
+
+Jumlah : ${jumlah}
+
+Metode : ${metode}
+
+---------------------
+
+TOTAL : Rp ${total}
+
+---------------------
+
+Kode : ${kode}
+
+Waktu : ${waktu}
+
+Status : LUNAS
+
+=====================
+
+Terima Kasih 🍹
+
+`
+
+document.getElementById("menu").style.display="none"
+
+document.getElementById("receipt").classList.remove("hidden")
+
+document.getElementById("isiStruk").innerText=struk
+
+}
+
+function printStruk(){
+
+window.print()
+
+}
+
+</script>
+
+</body>
+</html>

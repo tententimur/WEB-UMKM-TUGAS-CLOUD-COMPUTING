@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bakso Mantap</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1600&q=80"); /* mangkuk bakso */
+background-size:cover;
+background-position:center;
+
+color:white;
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:40px;
+}
+
+.card{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+background:#e67e22;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:12px;
+}
+
+button:hover{
+background:#ca6b1c;
+}
+
+select,input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.hidden{
+display:none;
+}
+
+.receipt{
+text-align:left;
+font-family:monospace;
+line-height:1.6;
+}
+
+@media print{
+
+body *{
+visibility:hidden;
+}
+
+#receipt, #receipt *{
+visibility:visible;
+}
+
+#receipt{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍜 Bakso Mantap</h1>
+<p>Hangat dan nikmat</p>
+
+<div class="card" id="menu">
+
+<h3>Pilih Menu Bakso</h3>
+
+<select id="menuBakso">
+<option value="12000">Bakso Biasa - 12000</option>
+<option value="15000">Bakso Urat - 15000</option>
+<option value="18000">Bakso Telur - 18000</option>
+<option value="20000">Bakso Jumbo - 20000</option>
+</select>
+
+<h3>Topping Tambahan</h3>
+
+<select id="topping">
+<option value="0">Tanpa Tambahan</option>
+<option value="2000">Mie Tambahan (+2000)</option>
+<option value="3000">Pangsit Goreng (+3000)</option>
+<option value="4000">Bakso Extra (+4000)</option>
+</select>
+
+<br>
+
+<input type="number" id="jumlah" value="1" min="1">
+
+<br>
+
+<select id="metode">
+<option>Cash</option>
+<option>DANA</option>
+</select>
+
+<br>
+
+<button onclick="bayar()">Pesan Sekarang</button>
+
+</div>
+
+<div class="card hidden" id="receipt">
+
+<h3>STRUK PEMBAYARAN</h3>
+
+<div class="receipt" id="isiStruk"></div>
+
+<br>
+
+<button onclick="printStruk()">Cetak Struk</button>
+<br>
+<button onclick="location.reload()">Pesan Lagi</button>
+
+</div>
+
+</div>
+
+<script>
+
+function bayar(){
+
+var menu=document.getElementById("menuBakso")
+var namaMenu=menu.options[menu.selectedIndex].text
+var harga=menu.value
+
+var topping=document.getElementById("topping")
+var namaTop=topping.options[topping.selectedIndex].text
+var hargaTop=topping.value
+
+var jumlah=document.getElementById("jumlah").value
+var metode=document.getElementById("metode").value
+
+var total=(parseInt(harga)+parseInt(hargaTop))*jumlah
+
+var kode="INV"+Math.floor(Math.random()*100000)
+
+var waktu=new Date().toLocaleString()
+
+var struk=`
+
+====================
+BAKSO MANTAP
+====================
+
+Menu : ${namaMenu}
+
+Tambahan : ${namaTop}
+
+Jumlah : ${jumlah}
+
+Metode : ${metode}
+
+--------------------
+
+TOTAL : Rp ${total}
+
+--------------------
+
+Kode : ${kode}
+
+Waktu : ${waktu}
+
+Status : LUNAS
+
+====================
+
+Terima Kasih 🍜
+
+`
+
+document.getElementById("menu").style.display="none"
+
+document.getElementById("receipt").classList.remove("hidden")
+
+document.getElementById("isiStruk").innerText=struk
+
+}
+
+function printStruk(){
+window.print()
+}
+
+</script>
+
+</body>
+</html>

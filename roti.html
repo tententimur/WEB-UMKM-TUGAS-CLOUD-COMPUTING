@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Toko Roti Manis</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:linear-gradient(rgba(255,248,220,0.9),rgba(255,248,220,0.9)),
+url("https://images.unsplash.com/photo-1608198093002-ad4e005484ec");
+background-size:cover;
+background-position:center;
+}
+
+header{
+background:#8B4513;
+color:white;
+text-align:center;
+padding:20px;
+font-size:28px;
+}
+
+.container{
+padding:30px;
+text-align:center;
+}
+
+.card{
+background:white;
+width:250px;
+display:inline-block;
+margin:15px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+button{
+background:#8B4513;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#a0522d;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+}
+
+#payment,#receipt{
+display:none;
+text-align:center;
+padding:30px;
+}
+
+.receipt-box{
+background:white;
+width:300px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🍞 Toko Roti Manis
+</header>
+
+<div class="container" id="menu">
+
+<div class="card">
+<h3>Roti Coklat</h3>
+<p>Rp 8.000</p>
+<button onclick="order('Roti Coklat',8000)">Pesan</button>
+</div>
+
+<div class="card">
+<h3>Roti Keju</h3>
+<p>Rp 9.000</p>
+<button onclick="order('Roti Keju',9000)">Pesan</button>
+</div>
+
+<div class="card">
+<h3>Roti Sosis</h3>
+<p>Rp 10.000</p>
+<button onclick="order('Roti Sosis',10000)">Pesan</button>
+</div>
+
+<div class="card">
+<h3>Roti Strawberry</h3>
+<p>Rp 9.000</p>
+<button onclick="order('Roti Strawberry',9000)">Pesan</button>
+</div>
+
+</div>
+
+<div id="payment">
+
+<h2>Halaman Pembayaran</h2>
+
+<p id="item"></p>
+
+Jumlah:
+<input type="number" id="qty" value="1" min="1">
+
+<br><br>
+
+Metode Pembayaran:
+<select id="paymethod">
+<option>DANA</option>
+<option>OVO</option>
+<option>Gopay</option>
+<option>Cash</option>
+</select>
+
+<br><br>
+
+<button onclick="pay()">Bayar</button>
+
+</div>
+
+<div id="receipt">
+
+<div class="receipt-box" id="printArea">
+
+<h3>Struk Pembayaran</h3>
+
+<p id="rItem"></p>
+<p id="rQty"></p>
+<p id="rTotal"></p>
+<p id="rMethod"></p>
+
+<hr>
+
+<p>Terima kasih sudah membeli roti kami 🍞</p>
+
+</div>
+
+<br>
+
+<button onclick="printReceipt()">Cetak Struk</button>
+
+</div>
+
+<script>
+
+let itemName
+let itemPrice
+
+function order(name,price){
+
+itemName=name
+itemPrice=price
+
+document.getElementById("menu").style.display="none"
+document.getElementById("payment").style.display="block"
+
+document.getElementById("item").innerHTML=
+"Pesanan: "+name+" - Rp "+price
+
+}
+
+function pay(){
+
+let qty=document.getElementById("qty").value
+let method=document.getElementById("paymethod").value
+let total=itemPrice*qty
+
+document.getElementById("payment").style.display="none"
+document.getElementById("receipt").style.display="block"
+
+document.getElementById("rItem").innerHTML="Menu: "+itemName
+document.getElementById("rQty").innerHTML="Jumlah: "+qty
+document.getElementById("rTotal").innerHTML="Total: Rp "+total
+document.getElementById("rMethod").innerHTML="Metode: "+method
+
+}
+
+function printReceipt(){
+
+let area=document.getElementById("printArea").innerHTML
+let original=document.body.innerHTML
+
+document.body.innerHTML=area
+window.print()
+document.body.innerHTML=original
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>
